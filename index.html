@@ -10,7 +10,7 @@
 [hidden]{display:none!important}#grid td:first-child{width:9%}#grid td:nth-child(2){width:auto}#grid button{padding:0;background:none;border:none;font-size:14px;font-weight:500;text-align:left}#grid button:hover{text-decoration:underline}#grid td{width:18%;min-width:128px}#grid td:first-child{min-width:70px}#grid b{font-size:13px;display:block;margin-bottom:5px}.homeLabel{color:var(--rust)}.sub{font-size:13px;color:var(--gray);margin-top:7px}#tabsHelp{margin:10px 0 0}nav{margin-left:0}nav button{padding:8px 10px}</style>
 </head>
 <body>
-<header><div><strong>小料研习台</strong><nav aria-label="切换模块" id="nav"><button class="active">图文打样</button><button>四周排期</button><button>成本与转化</button><button>工具选型</button><button>接入指南</button><button>MOMA 首发</button><button>AI 创作中心</button></nav><span>线上版 V2.0　·　不连接账号</span></div></header>
+<header><div><strong>小料研习台</strong><nav aria-label="切换模块" id="nav"><button class="active">图文打样</button><button>四周排期</button><button>成本与转化</button><button>工具选型</button><button>接入指南</button><button>MOMA 首发</button><button>AI 创作中心</button><button>自动发布</button></nav><span>V2.1　·　本机发布</span></div></header>
 <main>
 <div class="box" style="margin:16px 0;padding:13px 18px">
 <div class="row"><div><b>本地工作区　</b><select id="workspace" style="padding:5px;border-radius:6px"><option value="personal">个人号 · 研究</option><option value="shop">店铺号 · 经营</option></select></div><small id="accountState">未连接小红书</small>
@@ -181,13 +181,38 @@ header>div{flex-wrap:wrap;gap:10px;padding-block:12px}header nav{margin-left:0;g
 <div class="buttons"><button id="acPng">下载当前 PNG</button><button class="solid" data-step="4">检查与打包 →</button></div></div>
 <div hidden><h2>发布前检查</h2><div id="acChecks" class="soft"></div>
 <label><input id="acVerified" type="checkbox">已核对配方、原料用量及商品信息</label><label><input id="acRights" type="checkbox">已核对素材授权、AI 标注和每页文字</label>
-<div class="buttons"><button id="acZip" class="primary">下载图文 ZIP</button><button id="acText">复制笔记</button><button id="acReply">复制首评</button></div>
+<div class="buttons"><button id="acSend" class="solid">送到自动发布</button><button id="acZip" class="primary">下载图文 ZIP</button><button id="acText">复制笔记</button><button id="acReply">复制首评</button></div>
 <p class="tip">压缩包包含 1080 × 1440 PNG 和发布文案，未完成审核会标记为草稿。请在创作服务平台自行确认发布。</p><div class="buttons"><a href="https://creator.xiaohongshu.com/" target="_blank" rel="noreferrer">打开小红书创作服务平台 ↗</a><button data-step="5">登记效果</button></div></div>
 <div hidden><h2>数据复盘</h2><div class="cols"><label>阅读量<input type="number" min="0" id="acRead"></label><label>收藏<input type="number" min="0" id="acFav"></label><label>评论<input type="number" min="0" id="acCom"></label><label id="acAction">有效询盘<input type="number" min="0" id="acLead"></label></div>
 <div id="acRates" class="soft"></div><label>下一篇准备试什么？<textarea id="acNext"></textarea></label><div class="buttons"><button id="acVersion" class="solid">保存到历史作品</button><button id="acBackup">备份当前稿</button><button id="acRestore">恢复文件</button><input type="file" id="acImport" hidden accept=".json"></div><p class="tip">备份包含本稿图片和内部笔记，请妥善保管。</p><h2>历史作品</h2><div class="aclist" id="acHistory"></div></div>
 </div>
 <div class="phone" id="acPhone"><div class="row"><span class="chip" id="acCount"></span><div><button id="acPrev" aria-label="上一张">←</button> <button id="acAfter" aria-label="下一张">→</button></div></div><div class="screen"><canvas id="acCanvas" width="1080" height="1440"></canvas><h3 id="acPT"></h3><p id="acPB"></p></div><div class="buttons"><button id="acEdit">编辑本页</button><button id="acBack">回到编辑区 ↑</button></div></div>
 </div></section>
+<section hidden id="pub">
+<style>
+#pub{margin:18px auto}#pub .hero{padding:24px;border-radius:16px;background:#1b4036;color:#fffaf0}#pub .hero p{color:#e7efde}#pub .hero a{color:#ffe5ad}#pub select{font:inherit;width:100%;padding:8px;background:white;border:1px solid var(--rule);border-radius:8px}#pub .photos{display:flex;overflow:auto;gap:10px;margin:14px 0}#pub .photos>div{flex:none;width:110px}#pub img{width:110px;aspect-ratio:3/4;object-fit:contain;border-radius:8px;background:#f2eee4;display:block}#pub .photos button{padding:5px 9px;margin-top:6px}#pub .job{border-top:1px solid var(--rule);padding:14px 0;overflow-wrap:anywhere}#pub input[type=checkbox]{width:auto;display:inline}#pub .cta{background:#a23e22;color:white;border:0}#pub textarea{font-size:16px}#pub .preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}#pub .work{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}#pub .work>div{min-width:0}#pub .pubstate{padding:10px 14px;border-radius:10px;background:#fff3d8;color:#683214;overflow-wrap:anywhere}#pub .pubstate:empty{display:none}#nav button:nth-last-child(2){order:-2;background:#e8f1d7;color:#18392d}#nav button:nth-last-child(2).active{box-shadow:inset 0 -4px #bd7b35}body:has(#pub:not([hidden])) main>div:first-child{display:none}
+@media(max-width:800px){#pub .work{grid-template-columns:minmax(0,1fr)}#pub .box{padding:15px}#pub .cols{grid-template-columns:1fr}#pub input{min-width:0;font-size:16px}}
+</style>
+<div class="hero"><div class="over" style="color:#ffe5ad">PUBLISH　/　图文排期</div><h1>自动发布</h1><p id="pbHint"></p></div>
+<div id="pbStatus" role="status" class="pubstate"></div>
+<div class="work"><div>
+<div class="box"><div class="row"><h2>01　选择发布账号</h2><button id="pbAdd">＋ 添加账号</button></div>
+<div id="pbForm" hidden><label>小红书昵称（须与创作首页完全一致）<input id="pbName" maxlength="58"></label><div class="buttons"><button id="pbSave">保存账号</button></div></div>
+<label>发布至<select id="pbAccount"></select></label><div class="buttons"><button id="pbLogin">扫码登录</button><button id="pbVerify">验证昵称</button></div><p class="tip" id="pbAuth"></p></div>
+<div class="box"><div class="row"><h2>02　编辑图文</h2><button id="pbBring">从 AI 创作中心带入</button></div>
+<label>标题 <small id="pbCount"></small><input id="pbTitle" placeholder="例如 去不了雪山，就在拿铁里滑个雪吧"></label>
+<label>正文<textarea rows="7" id="pbBody" placeholder="写下这次的制作方法和分享心得"></textarea></label>
+<label>标签 · 空格或逗号分隔<input id="pbTags" placeholder="#在家做咖啡 #燕麦拿铁"></label>
+<small>标签按 #话题 写入正文，是否关联话题页由平台识别。</small>
+<label>添加图片 · 首张为封面<input id="pbImages" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+<div class="photos" id="pbPhotos"></div><small>每篇 1–9 张，可前移、后移或移除。请保留原图备份。</small>
+<label><input type="checkbox" id="pbAI"> 需在平台勾选 AI 生成声明（无法确认时停止提交）</label></div></div>
+<div><div class="box"><h2>03　定时发布</h2><div class="cols"><label>日期<input type="date" id="pbDate"></label><label>北京时间<input type="time" id="pbTime" step="60"></label></div>
+<div class="soft" id="pbInfo"></div><div class="preview" id="pbPreview"></div>
+<div class="buttons"><button class="cta" id="pbQueue"></button><button id="pbDraft">下载任务文件</button><button id="pbRead">导入任务</button><input hidden type="file" accept=".json" id="pbFile"></div>
+<p class="acnote tip">任务文件含正文和图片，请勿公开。电脑关机或休眠可能错过排期，超过两分钟不会补发。提交结果不明时不自动重试。</p></div>
+<div class="box"><div class="row"><h2>发布队列</h2><button id="pbRefresh">刷新</button></div><div id="pbList"></div><p class="tip">已排期内容锁定。需要修改时先取消，再载入编辑。实际发布和审核结果以<a href="https://creator.xiaohongshu.com/" target="_blank" rel="noreferrer">创作服务平台</a>为准。</p></div>
+</div></div></section>
 <footer>食品小料供应链　/　图文试运营　·　创作中心与图文打样分别备份，资料保存在本机。</footer>
 </main>
 <div role="status" id="msg" hidden></div>
@@ -270,7 +295,7 @@ const spaces={personal:db,shop:{}};
 const fields=['product','audience','facts','topic','observations','reads','clicks','leads','samples','orders','visitors','add','paid','last','price','grams','use','loss','pasteNotes'];
 function msg(s){txt('msg',s);$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4000)}
 function make(tag,el,s,fn){const x=document.createElement(tag);el.append(x);if(s)x.textContent=s;if(fn)x.onclick=fn;return x}
-function tab(i){if(i===6||location.hash==='#creator'){try{history.replaceState(null,'',location.pathname+location.search+(i===6?'#creator':''))}catch{}}active('nav',i);each('main>section',(s,j)=>s.hidden=i!==j);window.scrollTo(0,0)}
+function tab(i){if(i>=6||['#creator','#publish'].includes(location.hash)){try{history.replaceState(null,'',location.pathname+location.search+(i===7?'#publish':i===6?'#creator':''))}catch{}}active('nav',i);each('main>section',(s,j)=>s.hidden=i!==j);window.scrollTo(0,0)}
 each('nav button',(b,i)=>b.onclick=()=>tab(i));
 each('#segments button',(b,i)=>b.onclick=()=>select(i?'C':'B',si));
 sectors.forEach((v,i)=>make('button',$('sectors'),v.sector,()=>select(seg,i)));
@@ -478,7 +503,7 @@ mDrafts.forEach(({g,sector,flv,d},i)=>{
    select(g,j);tab(0);msg('已打开草稿。请拍摄实物并核验后再发布。')
  }).className='solid';
 });
-tab(location.hash==="#creator"?6:5);
+tab(location.hash==='#publish'?7:location.hash==='#creator'?6:5);
 
 
 const tmpKey='moma-session-1';
@@ -578,10 +603,74 @@ function historyList(){let box=el('History');box.textContent='暂无历史版本
 click('Backup',()=>save(JSON.stringify(d),'创作中心-'+Date.now()+'.json','application/json'));click('Restore',()=>el('Import').click())
 el('Import').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text())
 if(!ids.every(k=>typeof v[k]===typeof fresh()[k])||!['B','C'].includes(v.Who)||!Array.isArray(v.titles)||!v.titles.every(t=>typeof t==='string')||!Array.isArray(v.pages)||!v.pages.length||v.pages.length>9||!v.pages.every(p=>Object.keys(page()).every(k=>typeof p[k]==='string')&&(!p.pic||/^data:image\/(jpeg|png);base64,/.test(p.pic))&&['oat','leaf','berry'].includes(p.Style)&&['none','top','center','bottom'].includes(p.Pos)&&+p.Size>=46&&+p.Size<=105&&+p.Focus>=0&&+p.Focus<=100))throw Error();replace(v)}catch{msg('请选择本中心导出的有效 JSON 备份')}finally{e.target.value=''}}
+window.renderPost=async()=>{
+let v=structuredClone(d),pics=[]
+if(!v.Title&&!v.Body)throw Error('请先在创作中心填写笔记')
+let cv=document.createElement('canvas');cv.width=1080;cv.height=1440
+for(let [i,p] of v.pages.entries()){await drawPage(cv,p,i,0,v);pics.push(cv.toDataURL('image/jpeg',.95))}
+return {title:v.Title,body:v.Body,tags:v.Tags,pics,ai:false}
+}
 setDoc(d);status('本机草稿 · 未连接模型')
 if(location.hash==='#creator')tab(6)
 window.addEventListener('hashchange',()=>{if(location.hash==='#creator')tab(6)})
 })();
 
+
+;(function(){
+const base='http://127.0.0.1:19763',local=location.origin===base,remote='https://leon-jkl.github.io',e=k=>$('pb'+k),say=s=>e('Status').textContent=s,bind=(k,fn)=>e(k).onclick=async()=>{let b=e(k);b.disabled=true;try{await fn()}catch(err){say(err.message);msg(err.message)}finally{b.disabled=false}}
+let accounts=[],jobs=[],pics=[],child,transfer
+const selected=()=>accounts.find(a=>a.id===e('Account').value),dateCN=t=>new Date(t+28800000).toISOString().slice(0,16),requireValue=(v,m)=>{if(!v)throw Error(m)}
+let initial=dateCN(Date.now()+3600000)
+e('Date').value=initial.slice(0,10);e('Time').value=initial.slice(11);e('Date').min=dateCN(Date.now()).slice(0,10)
+function data(){let tags=[...new Set(e('Tags').value.split(/[\s,，#]+/).filter(Boolean))].map(x=>'#'+x).join(' ')
+return {name:selected()?.name||'',aid:e('Account').value,title:e('Title').value.trim(),body:e('Body').value.trim(),tags,pics,ai:e('AI').checked,time:e('Date').value+'T'+e('Time').value.slice(0,5)+':00+08:00'}}
+function info(){let o=data(),t=[o.body,o.tags].filter(Boolean).join('\n\n')
+e('Count').textContent=[...o.title].length+'/20';e('Info').textContent=(o.name||'未选账号')+' · '+o.time.slice(0,16).replace('T',' ')+' 北京时间 · '+pics.length+' 张图 · 正文含标签 '+[...t].length+'/1000'
+e('Preview').textContent=[o.title,t].filter(Boolean).join('\n\n')
+e('Auth').textContent=local?(selected()?.ok?'已核验 · 执行前会再次核对昵称':'请在独立的 Edge 窗口完成登录，再点击验证昵称。'):'这里只记录昵称。实际登录及排期在发布助手内完成。'}
+function photos(){let box=e('Photos');box.replaceChildren();pics.forEach((url,i)=>{let cell=make('div',box);make('small',cell,i?'第 '+(i+1)+' 张':'封面');make('img',cell).src=url
+for(let [text,dir] of [['←',-1],['→',1],['×',0]])make('button',cell,text,()=>{let p=pics.splice(i,1)[0];if(dir)pics.splice(i+dir,0,p);photos()}).disabled=!!dir&&(i+dir<0||i+dir>=pics.length)});info()}
+function pick(name){let s=e('Account'),old=s.value;s.replaceChildren();for(let a of accounts)s.add(new Option(a.name+(local?(a.ok?' · 已验证':' · 待登录'):' · 本机记录'),a.id));if(!accounts.length)s.add(new Option('请先添加账号',''));s.value=accounts.find(a=>a.name===name)?.id||accounts.find(a=>a.id===old)?.id||accounts[0]?.id||'';info()}
+async function api(op,extra={}){if(!local)throw Error('请打开本机发布助手');let r=await fetch('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...extra})});let v=await r.json();if(v.error)throw Error(v.error);return v}
+function fill(o){for(let k of ['title','body','tags'])e(k[0].toUpperCase()+k.slice(1)).value=o[k]||'';pics=o.pics;e('AI').checked=!!o.ai;if(o.time){e('Date').value=o.time.slice(0,10);e('Time').value=o.time.slice(11,16)}if(o.name&&!accounts.some(a=>a.name===o.name)){e('Form').hidden=false;e('Name').value=o.name;pick();e('Account').value=''}else if(o.name)pick(o.name);photos()}
+function queueList(){let l=e('List');l.replaceChildren();if(!jobs.length)l.textContent=local?'暂无任务':'在这台电脑的发布助手里查看排期和结果。'
+for(let j of jobs){let row=make('div',l);row.className='job';make('b',row,j.title+' · '+j.status);make('p',row,accounts.find(a=>a.id===j.aid)?.name+' / '+j.time.slice(0,16).replace('T',' ')+' / '+j.count+' 张');if(j.reason)make('small',row,j.reason);let actions=make('div',row);actions.className='buttons'
+if(j.status==='已排期')make('button',actions,'取消排期',async()=>{try{if(confirm('取消「'+j.title+'」的自动发布？')){await api('cancel',{id:j.id});await refresh()}}catch(err){say(err.message)}})
+else make('button',actions,'载入副本',async()=>{try{if(confirm('替换当前编辑区内容？'))fill({...await api('detail',{id:j.id}),name:accounts.find(a=>a.id===j.aid).name})}catch(err){say(err.message)}})}}
+async function refresh(name){if(local){let x=await api('list');accounts=x.accounts;jobs=x.jobs}else accounts=JSON.parse(localStorage.getItem('xhs-account-names')||'[]');pick(name);queueList()}
+function launch(op){transfer={op,o:op==='editor'?data():{name:selected()?.name||''}};child=window.open(base+'/#publish','_blank');say('尚未排期。请在本机发布助手确认。若无法打开，先运行电脑上的「启动发布助手.cmd」，也可下载任务后手动导入。')}
+window.addEventListener('message',async ev=>{
+ if(!local&&ev.origin===base&&child&&ev.source===child&&ev.data==='ready'&&transfer){child.postMessage(transfer,base);transfer=null;say('已送至本机编辑区，请在助手确认排期。')}
+ if(local&&ev.origin===remote&&ev.source===window.opener&&window.opener&&['editor','login'].includes(ev.data?.op)){
+ let {o,op}=ev.data;if(op==='editor')fill(o);else pick(o.name)
+ if(o.name&&!accounts.some(a=>a.name===o.name)){e('Form').hidden=false;e('Name').value=o.name;e('Account').value='';info()}
+ say('已收到工作台资料，尚未排期。请核对账号与内容。')
+ }})
+e('Hint').textContent=local?'本机发布助手 · 请保持电脑唤醒、联网，助手持续运行。到点后开始上传，请勿操作自动打开的发布窗口。':'网页负责编辑，Windows 本机助手负责登录、定时与执行。首次使用先运行「启动发布助手.cmd」。手机可下载任务文件后在电脑导入。'
+e('Queue').textContent=local?'确认并加入定时队列':'发送到电脑发布助手'
+e('Login').textContent=local?'打开 Edge 扫码登录':'打开助手登录';e('Verify').hidden=!local
+if(!local)make('button',e('List').previousElementSibling,'打开助手',()=>launch('login'))
+bind('Add',()=>{e('Form').hidden=!e('Form').hidden;e('Name').focus()})
+bind('Save',async()=>{let name=e('Name').value.trim();requireValue(name&&!accounts.some(a=>a.name===name),'请填写未添加的小红书昵称');if(local)await api('add',{name});else localStorage.setItem('xhs-account-names',JSON.stringify([...accounts,{id:crypto.randomUUID(),name}]))
+await refresh(name);e('Name').value='';e('Form').hidden=true;say(local?'已添加，请扫码登录。':'昵称已记录，尚未登录。')})
+for(let [k,op] of [['Login','login'],['Verify','verify']])bind(k,async()=>{requireValue(selected(),'请先添加账号');if(!local)return launch('login');say('正在打开或检查登录窗口…');try{await api(op,{aid:selected().id});say(op==='login'?'请在 Edge 登录后回此页验证昵称。':'已核对账号昵称。')}finally{await refresh()}})
+bind('Refresh',async()=>{await refresh();say(local?'已刷新队列':'已刷新本机昵称，实际排期请打开助手查看。')})
+bind('Queue',async()=>{let o=data();requireValue(o.name,'请先添加并选择账号');requireValue(o.title&&[...o.title].length<=20&&o.body&&[...o.body+'\n\n'+o.tags].length<=1002,'请检查标题、正文和标签的长度');requireValue(pics.length,'至少需要一张图片');requireValue(Date.parse(o.time)>Date.now(),'请设置未来的北京时间')
+if(!local)return launch('editor')
+requireValue(selected().ok,'请先登录并验证昵称')
+if(confirm('将自动公开提交到小红书账号「'+o.name+'」\\n'+o.time.slice(0,16).replace('T',' ')+' 北京时间\\n《'+o.title+'》 · '+pics.length+' 张图\\n请确认图文、标签和声明均已核对。')){await api('queue',o);await refresh();say('任务已加入本机队列，请保持电脑和助手运行。')}})
+bind('Draft',()=>save(JSON.stringify(data()),'小红书待排期-'+Date.now()+'.json','application/json'))
+bind('Read',()=>e('File').click())
+e('File').onchange=async ev=>{try{let o=JSON.parse(await ev.target.files[0].text());requireValue(Array.isArray(o.pics)&&o.pics.length<=9&&o.pics.every(x=>/^data:image\/(jpeg|png);base64,/.test(x))&&typeof o.time==='string'&&typeof o.name==='string','请选择发布页的任务文件');if(confirm('载入文件并替换当前编辑区？')){fill(o);say('已导入，尚未加入队列。')}}catch(err){say(err.message)}finally{ev.target.value=''}}
+e('Images').onchange=async ev=>{try{for(let f of Array.from(ev.target.files)){if(pics.length>=9){say('已达 9 张上限');break}let im=await createImageBitmap(f),c=document.createElement('canvas'),r=Math.min(1,1920/Math.max(im.width,im.height));c.width=im.width*r;c.height=im.height*r;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);im.close();pics.push(c.toDataURL('image/jpeg',.94));photos()}}catch{say('图片读取失败，试试 JPG 或 PNG。')}finally{ev.target.value=''}}
+async function bring(){if((pics.length||e('Title').value||e('Body').value)&&!confirm('用创作中心当前稿替换发布编辑区？'))return
+let o=await window.renderPost();fill(o);tab(7);say('已复制当前稿，修改不会影响原稿。请另行核对目标账号和声明。')}
+bind('Bring',bring);$('acSend').onclick=()=>bring().catch(err=>msg(err.message))
+for(let k of ['Title','Body','Tags','Date','Time','Account'])e(k).oninput=info
+refresh().then(()=>{if(local&&window.opener)window.opener.postMessage('ready',remote)}).catch(err=>say(err.message))
+if(local)setInterval(async()=>{if(!$('pub').hidden)try{let r=await api('list');jobs=r.jobs;queueList()}catch{say('助手已断开，请重新启动后刷新。')}},15000)
+if(location.hash==='#publish')tab(7)
+window.addEventListener('hashchange',()=>{if(location.hash==='#publish')tab(7)})
+})();
 
 </script></body></html>
